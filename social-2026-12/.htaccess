@@ -1,0 +1,5 @@
+# Files for scheduled social posts. Nothing links here; remove once the scheduler has copied them.
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+Options -Indexes
