@@ -51,6 +51,7 @@ index.html          Homepage (hero, mission, programs, tiers, impact, team, CTA)
 donate.html         Donate page (donation widget, other ways to give, FAQ)
 register.html       School registration (application form + eligibility)
 contact.html        Contact page (general enquiry form)
+404.html            "Page not found" page (every link starts with /)
 assets/css/styles.css   All styling (light + dark mode, responsive)
 assets/js/main.js       Navigation, donation options, copy buttons,
                         registration and contact forms,
@@ -90,7 +91,7 @@ Notes for whoever edits the site are marked with `EDIT ME` comments in the HTML.
 
 1. **Donation tiers**: keep the $40 / $150 / $500 amounts and descriptions in line with real refurbishment costs.
 2. **Mission copy** in the "Why we exist" section: keep it in line with the charity's official wording.
-3. **Social links**: Instagram ([@amplifyschools](https://www.instagram.com/amplifyschools/)) and [LinkedIn](https://www.linkedin.com/company/amplify-schools/) are in every page footer and in `sameAs` in the homepage JSON-LD. Add any new profiles in both places.
+3. **Social links**: Instagram ([@amplifyschools](https://www.instagram.com/amplifyschools/)), [Facebook](https://www.facebook.com/amplifyschools/) and [LinkedIn](https://www.linkedin.com/company/amplify-schools/) are in every page footer and in `sameAs` in the homepage JSON-LD. Add any new profiles in both places.
 4. **Tax deductibility**: Amplify Schools has DGR (Deductible Gift Recipient) status, and the "Is my donation tax deductible?" FAQ on the donate page says so. Gifts of money are only deductible from $2, so keep the minimum on the Stripe donation link at $2 or more. Every tax receipt, including Stripe's emailed receipts, must show the organisation's name, its ABN and that the payment is a gift.
 5. **Photo permissions**: make sure you have permission to publish each photo, especially images featuring school staff and students.
 
@@ -136,6 +137,7 @@ Before actively fundraising, check your state's charitable fundraising licence r
 **Live site** (`https://amplifyschools.org`): Hostinger, Cloud Startup plan. Hostinger's Git deployment (hPanel → amplifyschools.org → Advanced → GIT) is connected to this repository's `main` branch with auto-deploy on, so every push to `main` goes live in about a minute. It deploys into `public_html` and replaces whatever is there, so server settings live in the repository:
 
 - `.htaccess` sends `http://` and `www.` to `https://amplifyschools.org/` with a 301.
+- It also sends `/index.html` to `/`, addresses without `.html` (`/donate`) to the real page, and two pages from the old site (`/our-partners/`, `/about-us/`) to the homepage. Anything else that doesn't exist gets `404.html`.
 - `CNAME` sets the GitHub Pages custom domain to `amplifyschools.org`, so the GitHub Pages copy redirects to the real site.
 - Because the deploy copies the whole repository, `.htaccess` also refuses files that aren't part of the website (`README.md`, `CNAME`, `.claude/` and `.git/`), so search engines can't index them.
 
@@ -148,6 +150,10 @@ The site's preferred address is `https://amplifyschools.org/` (no www). It's wri
 - the `<link rel="canonical">` and `og:url` tags on every page
 - the structured data (JSON-LD) on the homepage, which tells Google that Amplify Schools is a charity and this is its website
 - `sitemap.xml` and `robots.txt`
+
+**Link to the homepage as `/`, never `index.html`.** Until December 2026 every page linked to `index.html`, so Google saw no links to the real homepage address and sometimes showed the contact page for a search on the charity's name. The logo, the menu (`/#about`) and the name in the footer all point at `/`.
+
+Each page other than the homepage also has a short block of structured data (its page type and breadcrumb) that points back to the organisation described on the homepage. Copy it when you add a page.
 
 If the site ever moves to `www.amplifyschools.org`, find and replace `https://amplifyschools.org/` in those files. When you add a page, give it its own canonical tag and add it to `sitemap.xml`.
 
@@ -164,6 +170,10 @@ To keep an eye on rankings:
 5. Make sure the charity's ACNC Charity Register listing shows the website address, and ask partner schools to link to the site. Links from trusted sites help the most.
 
 Ranking for the name "Amplify Schools" is mostly decided off the site, because it competes with long-established names (Amplify Music Education, and the US company Amplify). The biggest levers are a Google Business Profile, social profiles that link to amplifyschools.org (add them to `sameAs` in the homepage JSON-LD), and links from schools, local media and charity directories that use the name "Amplify Schools".
+
+## Visitor tracking
+
+Every page loads the Visitor Tracking script (app.visitortracking.com, website ID `cee93017-1e37-4781-80ee-5469f47e3c65`) just before `</head>`. Reports are in the Visitor Tracking account. Copy the block into any new page. The site has no privacy policy page yet; add one that mentions the tracking.
 
 ## Credits
 

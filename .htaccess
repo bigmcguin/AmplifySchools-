@@ -1,6 +1,12 @@
+RewriteEngine On
+
+# The homepage has one address. /index.html goes to / (in one hop, whatever
+# the host or protocol was), so Google never sees two copies of the homepage.
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://amplifyschools.org/ [R=301,L]
+
 # Send http:// and www. to https://amplifyschools.org with a 301.
 # Hostinger already forces https at server level; this adds the www -> apex step.
-RewriteEngine On
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://amplifyschools.org%{REQUEST_URI} [R=301,L]
@@ -10,3 +16,16 @@ RewriteRule ^ https://amplifyschools.org%{REQUEST_URI} [R=301,L]
 # (Leaves /.well-known/ alone: it's used for SSL certificate renewals.)
 RewriteRule ^(README\.md|CNAME)$ - [F,L]
 RewriteRule (^|/)\.(git|claude)(/|$) - [F,L]
+
+# Pages from the site that was here before August 2026. Google still lists
+# them, so pass them on to the homepage instead of a "not found" page.
+RewriteRule ^(our-partners|about-us)/?$ https://amplifyschools.org/ [R=301,L]
+
+# An address without ".html" (/donate, /contact/) goes to the real page.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([a-z0-9-]+)/?$ https://amplifyschools.org/$1.html [R=301,L]
+
+# Anything else that doesn't exist gets the site's own "not found" page.
+ErrorDocument 404 /404.html
