@@ -59,6 +59,7 @@ assets/js/main.js       Navigation, donation options, copy buttons,
 assets/img/             Logo, photos (from the site's image collection),
                         the ACNC Registered Charity Tick and the donation
                         QR code (donate-qr.svg)
+assets/audio/           The 2GB radio interview (see Radio interview)
 assets/fonts/           Self-hosted fonts (Archivo + Public Sans)
 assets/icons.svg        Icon sprite (Phosphor Icons, MIT licence)
 favicon.ico, favicon.svg, apple-touch-icon.png   Site icons
@@ -170,6 +171,14 @@ To keep an eye on rankings:
 5. Make sure the charity's ACNC Charity Register listing shows the website address, and ask partner schools to link to the site. Links from trusted sites help the most.
 
 Ranking for the name "Amplify Schools" is mostly decided off the site, because it competes with long-established names (Amplify Music Education, and the US company Amplify). The biggest levers are a Google Business Profile, social profiles that link to amplifyschools.org (add them to `sameAs` in the homepage JSON-LD), and links from schools, local media and charity directories that use the name "Amplify Schools".
+
+## Radio interview (2GB)
+
+Matthew Rowan was interviewed by Murray Wilton on 2GB's Summer Weekends (the Remarkable Aussies segment) on Sunday 13 December 2026. The homepage's Impact section has a player for it, a quote and a summary, and the homepage's structured data describes the recording.
+
+- The file is `assets/audio/amplify-schools-2gb-2026-12-13.mp3`: the interview only, 9 min 52 s, mono, 64 kbps. The song the station played before the interview is cut out; don't put it back, because the charity has no right to publish it.
+- The recording belongs to 2GB. Keep the "Audio: 2GB" credit, and take the player down if the station asks.
+- "50 guitars into NSW school classrooms since June 2026" in the Impact section is what Matthew said on air that day. Update the number and the date together.
 
 ## Visitor tracking
 

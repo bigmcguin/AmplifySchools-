@@ -335,6 +335,23 @@ p { margin: 0 0 1em; max-width: 65ch; }
   .impact-photo { max-width: 420px; }
 }
 
+/* ---------- Radio interview (inside Impact) ---------- */
+.media-feature {
+  margin-top: clamp(2.5rem, 6vw, 4rem); padding-top: clamp(2rem, 5vw, 3rem);
+  border-top: 1px solid var(--line);
+  display: grid; gap: 2rem 3.5rem; align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.media-feature h3 { font-size: clamp(1.35rem, 2.6vw, 1.75rem); }
+.media-feature h4 { font-family: var(--font-display); font-size: 1.05rem; margin: 0 0 0.8rem; }
+.media-player { margin: 1.4rem 0 1.8rem; }
+.media-player audio { display: block; width: 100%; }
+.media-player figcaption { margin-top: 0.55rem; font-size: 0.9rem; color: var(--ink-soft); }
+.media-points { margin: 0; padding-left: 1.15rem; display: grid; gap: 0.6rem; color: var(--ink-soft); }
+@media (max-width: 767px) {
+  .media-feature { grid-template-columns: 1fr; }
+}
+
 /* ---------- Meet the band ---------- */
 .team-grid {
   display: grid; gap: 1.5rem;
