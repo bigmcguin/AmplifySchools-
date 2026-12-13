@@ -4,15 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Amplify Schools | Rock instruments for school music programs</title>
-  <meta name="description" content="Amplify Schools refurbishes donated guitars, drums, keyboards and amps and gives them to school music programs. Donate money or instruments today.">
+  <meta name="description" content="Amplify Schools is a registered charity on the NSW Central Coast. We refurbish donated guitars, drums, keys and amps and give them to school music programs.">
   <link rel="canonical" href="https://amplifyschools.org/">
-  <meta property="og:title" content="Amplify Schools">
-  <meta property="og:description" content="Putting rock instruments into school music rooms.">
+  <meta property="og:title" content="Amplify Schools | Rock instruments for school music programs">
+  <meta property="og:description" content="A registered charity putting refurbished rock instruments into school music rooms.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://amplifyschools.org/">
   <meta property="og:site_name" content="Amplify Schools">
   <meta property="og:locale" content="en_AU">
   <meta property="og:image" content="https://amplifyschools.org/assets/img/hero-music-room.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="An electric guitar, a bass, a drum kit and a keyboard in a school music room">
+  <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -23,11 +27,37 @@
         "name": "Amplify Schools",
         "legalName": "Amplify Schools Incorporated",
         "url": "https://amplifyschools.org/",
-        "logo": "https://amplifyschools.org/assets/img/logo.svg",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://amplifyschools.org/#logo",
+          "url": "https://amplifyschools.org/assets/img/logo.svg",
+          "caption": "Amplify Schools"
+        },
         "image": "https://amplifyschools.org/assets/img/hero-music-room.jpg",
-        "description": "Amplify Schools is an Australian registered charity that refurbishes donated guitars, drums, keyboards and amps and gives them to school music programs.",
+        "description": "Amplify Schools is a registered Australian charity on the NSW Central Coast that refurbishes donated guitars, drums, keyboards and amps and gives them to school music programs.",
+        "foundingDate": "2026-06-10",
+        "founder": {
+          "@type": "Person",
+          "name": "Matthew Rowan",
+          "jobTitle": "President and Founder"
+        },
         "email": "backstage@amplifyschools.org",
         "telephone": "+61 482 693 230",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Central Coast",
+          "addressRegion": "NSW",
+          "addressCountry": "AU"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "General enquiries",
+          "email": "backstage@amplifyschools.org",
+          "telephone": "+61 482 693 230",
+          "url": "https://amplifyschools.org/contact.html",
+          "areaServed": "AU",
+          "availableLanguage": "en"
+        },
         "identifier": {
           "@type": "PropertyValue",
           "propertyID": "ABN",
@@ -36,20 +66,49 @@
         "sameAs": [
           "https://www.acnc.gov.au/charity/charities/515e9afa-9e64-f111-a826-6045bde523ce/profile",
           "https://www.instagram.com/amplifyschools/",
+          "https://www.facebook.com/amplifyschools/",
           "https://www.linkedin.com/company/amplify-schools/"
         ],
         "areaServed": {
-          "@type": "Country",
-          "name": "Australia"
+          "@type": "State",
+          "name": "New South Wales"
+        },
+        "potentialAction": {
+          "@type": "DonateAction",
+          "name": "Donate to Amplify Schools",
+          "target": "https://amplifyschools.org/donate.html",
+          "recipient": {
+            "@id": "https://amplifyschools.org/#organization"
+          }
         }
       },
       {
         "@type": "WebSite",
         "@id": "https://amplifyschools.org/#website",
         "name": "Amplify Schools",
+        "alternateName": [
+          "Amplify Schools Incorporated",
+          "amplifyschools.org"
+        ],
         "url": "https://amplifyschools.org/",
         "inLanguage": "en-AU",
-        "publisher": { "@id": "https://amplifyschools.org/#organization" }
+        "publisher": {
+          "@id": "https://amplifyschools.org/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://amplifyschools.org/#webpage",
+        "url": "https://amplifyschools.org/",
+        "name": "Amplify Schools | Rock instruments for school music programs",
+        "inLanguage": "en-AU",
+        "isPartOf": {
+          "@id": "https://amplifyschools.org/#website"
+        },
+        "about": {
+          "@id": "https://amplifyschools.org/#organization"
+        },
+        "primaryImageOfPage": "https://amplifyschools.org/assets/img/hero-music-room.jpg"
       }
     ]
   }
@@ -59,15 +118,25 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/archivo-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=17">
+  <link rel="stylesheet" href="assets/css/styles.css?v=18">
   <script>document.documentElement.classList.add("js");</script>
+  <!-- Visitor Tracking (app.visitortracking.com). Keep on every page. -->
+  <script async defer src='https://app.visitortracking.com/assets/js/tracer.js'></script>
+  <script>
+  function init_tracer() {
+     var tracer = new Tracer({
+     websiteId : "cee93017-1e37-4781-80ee-5469f47e3c65",
+     async : true,
+     debug : false });
+   }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <nav class="nav container" aria-label="Main">
-      <a class="brand" href="index.html" aria-label="Amplify Schools home">
+      <a class="brand" href="/" aria-label="Amplify Schools home">
           <picture>
             <source srcset="assets/img/logo-dark.svg" media="(prefers-color-scheme: dark)">
             <img class="brand-logo" src="assets/img/logo.svg" alt="Amplify Schools" width="1960" height="1077">
@@ -90,11 +159,11 @@
 
     <!-- ===== Cinematic hero ===== -->
     <section class="hero-cinema">
-      <img class="hero-bg" src="assets/img/hero-music-room.jpg" alt="" width="1024" height="768" fetchpriority="high">
+      <img class="hero-bg" src="assets/img/hero-music-room.jpg" alt="An electric guitar, a bass, a drum kit and a keyboard in a school music room" width="1024" height="768" fetchpriority="high">
       <div class="container">
         <div class="hero-content">
           <h1><span class="hero-kicker">Amplify Schools<span class="visually-hidden">:</span></span> Putting rock instruments into <span class="accent-word">school music rooms.</span></h1>
-          <p class="lede">We refurbish donated guitars, drums, keys and amps, then give them to school music programs.</p>
+          <p class="lede">Amplify Schools is a registered charity on the NSW Central Coast. We refurbish donated guitars, drums, keys and amps, then give them to school music programs.</p>
           <div class="hero-actions">
             <a class="btn btn-primary btn-lg" href="donate.html">Donate</a>
             <a class="btn btn-ghost-light btn-lg" href="#programs">What we do</a>
@@ -106,10 +175,11 @@
     <!-- ===== Mission ===== -->
     <section class="mission section" id="about">
       <div class="container mission-inner reveal">
-        <h2>Why we exist</h2>
+        <h2>Why Amplify Schools exists</h2>
         <!-- EDIT ME: tune this to your official mission wording -->
         <p class="lede">Plenty of great instruments sit unused in garages and spare rooms while school music programs make do with tired, broken gear. Amplify Schools bridges that gap. We collect donated rock instruments, restore them properly, and give them to schools so more students get to plug in, play and perform.</p>
         <p class="lede">Every instrument is set up and presented properly before it reaches a music room, so students learn on gear that works.</p>
+        <p>Amplify Schools Incorporated (ABN 32 761 982 262) is listed on the <a href="https://www.acnc.gov.au/charity/charities/515e9afa-9e64-f111-a826-6045bde523ce/profile">ACNC Charity Register</a>, and donations of $2 or more are tax deductible. You can <a href="donate.html">donate money or an instrument</a>, <a href="register.html">register your school</a> for gear, or <a href="contact.html">get in touch</a> about a partnership.</p>
       </div>
     </section>
 
@@ -259,7 +329,7 @@
   <footer class="site-footer" id="contact">
     <div class="container footer-grid">
       <div class="footer-about">
-        <a class="brand" href="index.html" aria-label="Amplify Schools home">
+        <a class="brand" href="/" aria-label="Amplify Schools home">
           <picture>
             <source srcset="assets/img/logo-dark.svg" media="(prefers-color-scheme: dark)">
             <img class="brand-logo" src="assets/img/logo.svg" alt="Amplify Schools" width="1960" height="1077">
@@ -291,12 +361,13 @@
           <li><a href="mailto:backstage@amplifyschools.org">backstage@amplifyschools.org</a></li>
           <li><a href="tel:+61482693230">0482 693 230</a></li>
           <li><a href="https://www.instagram.com/amplifyschools/">@amplifyschools on Instagram</a></li>
+          <li><a href="https://www.facebook.com/amplifyschools/">Amplify Schools on Facebook</a></li>
           <li><a href="https://www.linkedin.com/company/amplify-schools/">Amplify Schools on LinkedIn</a></li>
         </ul>
       </div>
     </div>
     <div class="container footer-legal">
-      <p>&copy; <span id="year">2026</span> Amplify Schools. All rights reserved.</p>
+      <p>&copy; <span id="year">2026</span> <a href="/">Amplify Schools</a>. All rights reserved.</p>
       <p>ABN 32 761 982 262</p>
     </div>
   </footer>

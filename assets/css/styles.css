@@ -393,6 +393,8 @@ p { margin: 0 0 1em; max-width: 65ch; }
   display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; justify-content: space-between;
 }
 .footer-legal p { margin: 0; max-width: none; }
+.footer-legal a { color: inherit; text-decoration: none; }
+.footer-legal a:hover { text-decoration: underline; }
 @media (max-width: 767px) {
   .footer-grid { grid-template-columns: 1fr; }
 }
