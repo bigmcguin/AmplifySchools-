@@ -180,6 +180,17 @@ Matthew Rowan was interviewed by Murray Wilton on 2GB's Summer Weekends (the Rem
 - The recording belongs to 2GB. Keep the "Audio: 2GB" credit, and take the player down if the station asks.
 - "50 guitars into NSW school classrooms since June 2026" in the Impact section is what Matthew said on air that day. Update the number and the date together.
 
+## Real photos from drop-offs
+
+Since 13 December 2026 the first two "What we do" cards and the "On the road" strip in Impact use Matthew Rowan's own photos (`program-refurbish-real.jpg`, `program-schools-real.jpg`, `delivery-*.jpg`). The hero, the "Partner and play" card and `donate-guitar.jpg` are still generated pictures, waiting on a real wide photo of instruments in a music room and one of a partner.
+
+When adding a photo from a phone:
+
+- Strip its location data first (`ffmpeg -i in.jpeg -map_metadata -1 ...`). One of the originals was taken at Matthew's home.
+- The "What we do" cards put their text over the bottom of the picture, so keep faces in the top half. `class="pos-top"` on the image pins the crop to the top.
+- Strip photos are 800 x 1000 (4:5) with a short caption: place, month and year.
+- Use only photos the people in them, and their school, have agreed to. No students without the school's say-so.
+
 ## Visitor tracking
 
 Every page loads the Visitor Tracking script (app.visitortracking.com, website ID `cee93017-1e37-4781-80ee-5469f47e3c65`) just before `</head>`. Reports are in the Visitor Tracking account. Copy the block into any new page. The site has no privacy policy page yet; add one that mentions the tracking.
