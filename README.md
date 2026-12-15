@@ -67,15 +67,15 @@ robots.txt, sitemap.xml                          For search engines
 .htaccess, CNAME                                 Server settings (see Publishing)
 ```
 
-## School registration form
+## Forms (school registration and contact)
 
-`register.html` collects: school name, contact name, email, phone, instruments needed, and an authority confirmation. Because the site is static, the form posts to a hosted form service:
+`register.html` collects: school name, contact name, email, phone, instruments needed, and an authority confirmation. `contact.html` collects: name, email, phone, topic and a message. Because the site is static, both forms post to one hosted form at [Formspark](https://formspark.io), which emails each submission on:
 
-1. Create a free account at [formspree.io](https://formspree.io) and add a new form (free tier is 50 submissions/month; Web3Forms is a free alternative).
-2. Copy the form endpoint (looks like `https://formspree.io/f/abcdwxyz`).
-3. Paste it into `REGISTER_FORM_ENDPOINT` at the top of `assets/js/main.js`.
+1. The form's ID is `FORMSPARK_FORM_ID` at the top of `assets/js/main.js`. The forms post to `https://submit-form.com/<that ID>`.
+2. Who receives the email is set on the form in the Formspark dashboard (Settings, Emails, Notifications), not in this code. A new recipient gets nothing until they click Formspark's confirmation email.
+3. The two forms are told apart by their subject line: the hidden `_email.subject` field in each page ("School application" and "Website enquiry").
 
-Submissions then arrive in your email inbox. Until the endpoint is set, applicants are shown a one-click email fallback instead, so nothing is broken in the meantime. A hidden honeypot field filters basic spam bots.
+If the ID is empty, visitors are shown a one-click email fallback instead, so nothing is broken. A hidden honeypot field filters basic spam bots.
 
 ## Previewing locally
 

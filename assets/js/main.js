@@ -3,20 +3,22 @@
    ============================================================ */
 
 /* ------------------------------------------------------------
-   SCHOOL REGISTRATION FORM SETUP
+   FORMS SETUP (register.html and contact.html)
    ------------------------------------------------------------
-   The application form posts to a hosted form service, so no
-   backend is needed. Recommended: Formspree (formspree.io).
-   1. Create a free Formspree account and a new form.
-   2. Paste its endpoint below, e.g. "https://formspree.io/f/abcdwxyz".
-   Web3Forms or any service accepting a JSON POST also works.
-   Until this is set, applicants are shown an email fallback.
+   Both forms post to one Formspark form (formspark.io), so no
+   backend is needed. Formspark emails each submission on.
+   Who gets that email is set on the form in the Formspark
+   dashboard (Settings, Emails, Notifications), not here.
+   The two forms are told apart by their subject line, which is
+   the hidden "_email.subject" field in each page.
+   If the ID below is empty, visitors are shown an email
+   fallback instead.
 ------------------------------------------------------------ */
-const REGISTER_FORM_ENDPOINT = "https://formspree.io/f/xeajdyel";
-// The contact form reuses the same Formspree form by default; submissions
-// are distinguished by their subject line. To route contact messages to a
-// separate Formspree form instead, paste its endpoint here.
+const FORMSPARK_FORM_ID = "Oc1XvjjhT";
+const REGISTER_FORM_ENDPOINT = FORMSPARK_FORM_ID ? `https://submit-form.com/${FORMSPARK_FORM_ID}` : "";
+// To send contact messages to a separate Formspark form, put its endpoint here.
 const CONTACT_FORM_ENDPOINT = REGISTER_FORM_ENDPOINT;
+const EMAIL_SENDER_NAME = "Amplify Schools website"; // the name the notification email comes from
 const CONTACT_EMAIL = "backstage@amplifyschools.org"; // fallback shown if an endpoint is not set
 
 /* ---------- Mobile navigation ---------- */
@@ -165,12 +167,23 @@ function wireHostedForm({ formId, submitId, alertId, successId, endpoint, sendin
     submitBtn.disabled = true;
     submitBtn.textContent = sendingLabel;
     try {
-      const formData = new FormData(form);
-      formData.delete("website");
+      // Formspark takes JSON. Its settings fields have dotted names in the
+      // page ("_email.subject") and go in as a nested object ({ _email: { subject } }).
+      const payload = { _email: { from: EMAIL_SENDER_NAME } };
+      for (const [name, value] of new FormData(form)) {
+        if (name === "website") continue; // the honeypot, already checked above
+        const keys = name.split(".");
+        let target = payload;
+        while (keys.length > 1) {
+          const key = keys.shift();
+          target = target[key] = target[key] || {};
+        }
+        target[keys[0]] = value;
+      }
       const res = await fetch(endpoint, {
         method: "POST",
-        body: formData,
-        headers: { Accept: "application/json" },
+        body: JSON.stringify(payload),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       form.hidden = true;
